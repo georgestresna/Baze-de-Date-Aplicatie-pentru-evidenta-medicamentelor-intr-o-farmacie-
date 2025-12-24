@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Editează Medicament</h2>
+
+<div class="card" style="background: #fff; padding: 20px; max-width: 600px; margin: auto;">
+    <form method="POST">
+        <label>Denumire:</label>
+        <input type="text" name="denumire" value="{{ medicament.denumire }}" required>
+
+        <label>Producător:</label>
+        <input type="text" name="producator" value="{{ medicament.producator }}" required>
+
+        <label>Preț (RON):</label>
+        <input type="number" step="0.01" name="pret" value="{{ medicament.pret }}" required>
+
+        <label>Stoc:</label>
+        <input type="number" name="stoc" value="{{ medicament.stoc }}" required>
+
+        <label>Categorie:</label>
+        <select name="id_categorie" style="width: 100%; padding: 10px; margin-bottom: 20px;" required>
+            {% for cat in categorii %}
+                <option value="{{ cat.id_categorie }}" 
+                    {% if cat.id_categorie == medicament.id_categorie %} selected {% endif %}>
+                    {{ cat.mod_administrare }} (Risc: {{ cat.risc }})
+                </option>
+            {% endfor %}
+        </select>
+
+        <div style="display: flex; gap: 10px;">
+            <button type="submit">Salvează Modificările</button>
+            <a href="{{ url_for('medicamente') }}" style="display:block; text-align:center; padding:10px; background:#6c757d; color:white; text-decoration:none; border-radius:4px; flex:1;">Anulează</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

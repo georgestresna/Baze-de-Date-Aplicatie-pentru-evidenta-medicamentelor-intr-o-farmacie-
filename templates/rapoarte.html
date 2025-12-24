@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Rapoarte și Statistici</h2>
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+    
+    <div class="card" style="background: #e3f2fd; padding: 15px; border-radius: 8px; flex: 1; min-width: 250px;">
+        <h3>💰 Analiză Prețuri</h3>
+        <p>Afișează medicamentele care costă mai mult decât media farmaciei.</p>
+        <form method="POST">
+            <input type="hidden" name="tip_raport" value="pret_peste_medie">
+            <button type="submit" style="background: #007bff;">Generează Raport</button>
+        </form>
+    </div>
+
+    <div class="card" style="background: #ffebee; padding: 15px; border-radius: 8px; flex: 1; min-width: 250px;">
+        <h3>😴 Clienți Inactivi</h3>
+        <p>Afișează clienții care nu figurează pe nicio rețetă emisă.</p>
+        <form method="POST">
+            <input type="hidden" name="tip_raport" value="clienti_inactivi">
+            <button type="submit" style="background: #dc3545;">Caută Clienți</button>
+        </form>
+    </div>
+
+    <div class="card" style="background: #e8f5e9; padding: 15px; border-radius: 8px; flex: 1; min-width: 250px;">
+        <h3>📅 Istoric Rețete</h3>
+        <p>Vezi rețetele emise începând cu o anumită dată.</p>
+        <form method="POST">
+            <input type="hidden" name="tip_raport" value="retete_dupa_data">
+            <label>Data Start:</label>
+            <input type="date" name="data_start" required style="margin-bottom: 10px;">
+            <button type="submit" style="background: #28a745;">Filtrează</button>
+        </form>
+    </div>
+    <div class="card" style="background: #fff3e0; padding: 15px; border-radius: 8px; flex: 1; min-width: 250px;">
+        <h3>📦 Categorii Diverse</h3>
+        <p>Arată categoriile care au cel puțin 2 medicamente înregistrate.</p>
+        <form method="POST">
+            <input type="hidden" name="tip_raport" value="categorii_populare">
+            <button type="submit" style="background: #fd7e14;">Vezi Categorii</button>
+        </form>
+    </div>
+
+    <div class="card" style="background: #f3e5f5; padding: 15px; border-radius: 8px; flex: 1; min-width: 250px;">
+        <h3>🏆 Top Preț / Categorie</h3>
+        <p>Află care este cel mai scump medicament specific fiecărei categorii.</p>
+        <form method="POST">
+            <input type="hidden" name="tip_raport" value="top_pret_per_categorie">
+            <button type="submit" style="background: #6f42c1;">Generează Top</button>
+        </form>
+    </div>
+
+</div>
+
+<hr style="margin: 30px 0;">
+
+{% if titlu %}
+    <div style="background: white; padding: 20px; border: 1px solid #ddd; border-radius: 5px;">
+        <h3 style="margin-top:0;">Rezultat: {{ titlu }}</h3>
+        
+        {% if mesaj %}
+            <p style="font-weight: bold; color: #555;">ℹ️ {{ mesaj }}</p>
+        {% endif %}
+
+        {% if rezultate %}
+            
+            {% if 'Rețete emise' in titlu %}
+                <style>
+                    .hidden-row { display: none; background-color: #f9f9f9; }
+                    .toggle-btn { cursor: pointer; color: blue; text-decoration: underline; background: none; border: none; font-weight: bold; }
+                    .sub-table { width: 90%; margin: 10px auto; border: 1px solid #ccc; background: white; }
+                    .sub-table th { background: #eee; color: #333; font-size: 0.9em; }
+                </style>
+
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Pacient</th>
+                            <th>Medic Prescriptor</th>
+                            <th>Total Valoare</th>
+                            <th>Detalii</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reteta in rezultate %}
+                        <tr style="background-color: #fff;">
+                            <td>{{ reteta.data }}</td>
+                            <td>{{ reteta.client }} <br><small>({{ reteta.cnp }})</small></td>
+                            <td>{{ reteta.medic }}</td>
+                            <td><strong>{{ reteta.total_pret }} RON</strong></td>
+                            <td style="text-align: center;">
+                                <button class="toggle-btn" onclick="toggleDetaliu('row-{{ reteta.id_reteta }}')">
+                                    🔽 Vezi Medicamente
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr id="row-{{ reteta.id_reteta }}" class="hidden-row">
+                            <td colspan="5">
+                                <div style="padding: 10px;">
+                                    <strong>Lista medicamente prescrise:</strong>
+                                    <table class="sub-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Medicament</th>
+                                                <th>Preț Unitar</th>
+                                                <th>Cantitate</th>
+                                                <th>Total Linie</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for med in reteta.medicamente %}
+                                            <tr>
+                                                <td>{{ med.nume }}</td>
+                                                <td>{{ med.pret_unitar }}</td>
+                                                <td>{{ med.cantitate }} buc</td>
+                                                <td>{{ med.valoare }} RON</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <script>
+                    function toggleDetaliu(rowId) {
+                        var row = document.getElementById(rowId);
+                        if (row.style.display === "table-row") {
+                            row.style.display = "none";
+                        } else {
+                            row.style.display = "table-row";
+                        }
+                    }
+                </script>
+
+            {% else %}
+                <table border="1">
+                    <thead>
+                        <tr>
+                            {% for col in coloane %}
+                                <th>{{ col.replace('_', ' ').capitalize() }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rand in rezultate %}
+                            <tr>
+                                {% for val in rand.values() %}
+                                    <td>{{ val }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+
+        {% else %}
+            <p>Nu au fost găsite înregistrări pentru criteriile selectate.</p>
+        {% endif %}
+    </div>
+{% endif %}
+
+{% endblock %}

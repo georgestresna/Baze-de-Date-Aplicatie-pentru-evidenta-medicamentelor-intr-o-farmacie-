@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmacie App - GestiuneBD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+    <h1>
+        <a href="{{ url_for('dashboard') }}">
+            💊 Farmacie Manager
+        </a>
+    </h1>
+
+    {% if session.get('logged_in') %}
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' }}">
+                📊 Acasă
+            </a>
+            
+            <a href="{{ url_for('medicamente') }}" class="{{ 'active' if request.endpoint in ['medicamente', 'editeaza_medicament'] }}">
+                💊 Medicamente
+            </a>
+            
+            <a href="{{ url_for('clienti') }}" class="{{ 'active' if request.endpoint in ['clienti', 'editeaza_client'] }}">
+                👥 Clienți
+            </a>
+            
+            <a href="{{ url_for('noua_reteta') }}" class="{{ 'active' if request.endpoint == 'noua_reteta' }}">
+                📝 Emitere Rețetă
+            </a>
+            
+            <a href="{{ url_for('rapoarte') }}" class="{{ 'active' if request.endpoint == 'rapoarte' }}">
+                📈 Rapoarte
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="logout-btn">
+                🚪 Ieșire
+            </a>
+        </nav>
+    {% endif %}
+</header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>Proiect Baze de Date - 2025</p>
+    </footer>
+</body>
+</html>

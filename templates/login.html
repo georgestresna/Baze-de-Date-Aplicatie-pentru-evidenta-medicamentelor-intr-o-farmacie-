@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="login-container">
+    <h2>Autentificare</h2>
+    <form method="POST">
+        <label>Utilizator MySQL:</label>
+        <input type="text" name="username" required placeholder="ex: student">
+        
+        <label>Parolă MySQL:</label>
+        <input type="password" name="password" required placeholder="ex: student123">
+        
+        <button type="submit">Conectare</button>
+    </form>
+</div>
+{% endblock %}

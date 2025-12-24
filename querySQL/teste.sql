@@ -1,0 +1,3 @@
+ALTER TABLE Client
+ADD prenume VARCHAR(50);
+GO

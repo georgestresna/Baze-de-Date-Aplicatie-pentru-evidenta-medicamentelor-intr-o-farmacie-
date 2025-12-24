@@ -1,0 +1,102 @@
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+/* header { background: #333; color: #fff; padding: 1rem; } */
+header h1 { margin: 0; }
+/* nav a { color: #fff; text-decoration: none; margin-right: 15px; font-weight: bold; } */
+main { padding: 20px; }
+.login-container { max-width: 400px; margin: 50px auto; background: #fff; padding: 20px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+input { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+button { width: 100%; padding: 10px; background: #28a745; color: white; border: none; cursor: pointer; }
+button:hover { background: #218838; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+th { background-color: #333; color: white; }
+.alert { padding: 10px; margin-bottom: 15px; border-radius: 4px; }
+.error { background-color: #f8d7da; color: #721c24; }
+.success { background-color: #d4edda; color: #155724; }
+
+/* --- HEADER MODERN --- */
+header {
+    background-color: #2c3e50; /* Albastru inchis profesional */
+    color: #ecf0f1;
+    padding: 0 2rem;
+    height: 70px; /* Inaltime fixa */
+    display: flex;
+    justify-content: space-between; /* Logo stanga, Nav dreapta */
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky; /* Ramane sus cand dai scroll */
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo / Titlu */
+header h1 a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Container Navigatie */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Spatiu mic intre butoane */
+}
+
+/* Link-uri Meniu */
+nav a {
+    color: #bdc3c7;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Spatiu intre iconita si text */
+}
+
+/* Efect Hover */
+nav a:hover {
+    background-color: #34495e;
+    color: #fff;
+    transform: translateY(-2px); /* Mica animatie de ridicare */
+}
+
+/* Link Activ (Pagina curenta) */
+nav a.active {
+    background-color: #3498db; /* Albastru deschis */
+    color: white;
+}
+
+/* Butonul de Logout (Special) */
+.logout-btn {
+    background-color: #c0392b; /* Rosu inchis */
+    color: white !important;
+    margin-left: 20px; /* Il separam de restul meniului */
+}
+
+.logout-btn:hover {
+    background-color: #e74c3c !important; /* Rosu aprins la hover */
+}
+
+/* Responsive - pentru ecrane mici */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        height: auto;
+        padding: 1rem;
+    }
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 10px;
+    }
+    .logout-btn {
+        margin-left: 0;
+    }
+}

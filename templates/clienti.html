@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Gestiune Clienți</h2>
+
+<div class="card" style="background: #fff; padding: 20px; margin-bottom: 20px;">
+    <h3>Client Nou</h3>
+    <form method="POST">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <input type="text" name="nume" placeholder="Nume" required>
+            <input type="text" name="prenume" placeholder="Prenume" required>
+            <input type="text" name="cnp" placeholder="CNP (13 cifre)" required maxlength="13">
+            <input type="text" name="telefon" placeholder="Telefon">
+            
+            <select name="toleranta_risc" required>
+                <option value="" disabled selected>-- Toleranță Risc --</option>
+                <option value="l">Low (Scăzută)</option>
+                <option value="m">Medium (Medie)</option>
+                <option value="h">High (Ridicată)</option>
+            </select>
+        </div>
+        <button type="submit" style="margin-top: 10px;">Adaugă Client</button>
+    </form>
+</div>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Nume Complet</th>
+            <th>CNP</th>
+            <th>Telefon</th>
+            <th>Risc</th>
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in clienti %}
+        <tr>
+            <td>{{ c.nume }} {{ c.prenume }}</td>
+            <td>{{ c.cnp }}</td>
+            <td>{{ c.telefon }}</td>
+            <td>
+                {% if c.toleranta_risc == 'h' %} <span style="color:red; font-weight:bold;">High</span>
+                {% elif c.toleranta_risc == 'm' %} <span style="color:orange;">Medium</span>
+                {% else %} <span style="color:green;">Low</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('editeaza_client', id_client=c.id_client) }}" style="color:blue;">Edit</a>
+                
+                <form action="{{ url_for('sterge_client', id_client=c.id_client) }}" method="POST" style="display:inline;" onsubmit="return confirm('Stergi clientul?');">
+                    <button type="submit" style="background:none; border:none; color:red; cursor:pointer; text-decoration:underline;">Șterge</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

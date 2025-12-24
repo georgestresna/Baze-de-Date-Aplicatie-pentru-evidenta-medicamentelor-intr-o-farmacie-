@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Emitere Rețetă Nouă</h2>
+
+<div class="card" style="background: white; padding: 20px; border-radius: 5px;">
+    <form method="POST">
+        <div style="background: #f8f9fa; padding: 15px; margin-bottom: 20px; border-left: 5px solid #007bff;">
+            <h3>1. Date Pacient & Medic</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                <div>
+                    <label>Pacient:</label>
+                    <select name="id_client" required style="width: 100%; padding: 8px;">
+                        <option value="" disabled selected>-- Alege Pacient --</option>
+                        {% for c in clienti %}
+                            <option value="{{ c.id_client }}">{{ c.nume }} {{ c.prenume }} ({{ c.cnp }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label>Medic Prescriptor:</label>
+                    <input type="text" name="medic_prescris" required placeholder="ex: Dr. Ionescu">
+                </div>
+                <div>
+                    <label>Data Emitere:</label>
+                    <input type="date" name="data_emitere" required value="2025-11-15">
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #fff3e0; padding: 15px; border-left: 5px solid #fd7e14;">
+            <h3>2. Medicamente Prescrise</h3>
+            <p style="font-size: 0.9em; color: #666;">Selectați medicamentele și cantitățile.</p>
+            
+            <div id="lista-medicamente">
+                <div class="med-row" style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <select name="id_medicament[]" required style="flex: 3; padding: 8px;">
+                        <option value="" disabled selected>-- Alege Medicament --</option>
+                        {% for m in medicamente %}
+                            <option value="{{ m.id_medicament }}">
+                                {{ m.denumire }} - {{ m.producator }} (Stoc: {{ m.stoc }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <input type="number" name="cantitate[]" placeholder="Cantitate" min="1" required style="flex: 1; padding: 8px;">
+                    <button type="button" onclick="stergeRand(this)" style="background: #dc3545; width: auto; padding: 0 10px;">X</button>
+                </div>
+            </div>
+
+            <button type="button" onclick="adaugaRand()" style="background: #28a745; margin-top: 10px;">+ Mai adaugă un medicament</button>
+        </div>
+
+        <hr>
+        <button type="submit" style="background: #007bff; font-size: 1.2em; padding: 15px;">EMITE REȚETA</button>
+    </form>
+</div>
+
+<script>
+    function adaugaRand() {
+        // Clonam primul rand de medicamente
+        var primulRand = document.querySelector('.med-row');
+        var randNou = primulRand.cloneNode(true);
+        
+        // Curatam valorile din randul nou
+        randNou.querySelector('select').value = "";
+        randNou.querySelector('input').value = "";
+        
+        // Adaugam in lista
+        document.getElementById('lista-medicamente').appendChild(randNou);
+    }
+
+    function stergeRand(btn) {
+        var randuri = document.querySelectorAll('.med-row');
+        if (randuri.length > 1) {
+            btn.parentElement.remove();
+        } else {
+            alert("Trebuie să existe cel puțin un medicament pe rețetă!");
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Editează Client: {{ client.nume }} {{ client.prenume }}</h2>
+
+<div class="card" style="background: #fff; padding: 20px; max-width: 500px;">
+    <form method="POST">
+        <label>Nume:</label>
+        <input type="text" name="nume" value="{{ client.nume }}" required>
+        
+        <label>Prenume:</label>
+        <input type="text" name="prenume" value="{{ client.prenume }}" required>
+        
+        <label>CNP:</label>
+        <input type="text" name="cnp" value="{{ client.cnp }}" required maxlength="13">
+        
+        <label>Telefon:</label>
+        <input type="text" name="telefon" value="{{ client.telefon }}">
+        
+        <label>Toleranță Risc:</label>
+        <select name="toleranta_risc" required style="width:100%; padding:10px; margin-bottom:10px;">
+            <option value="l" {% if client.toleranta_risc == 'l' %} selected {% endif %}>Low</option>
+            <option value="m" {% if client.toleranta_risc == 'm' %} selected {% endif %}>Medium</option>
+            <option value="h" {% if client.toleranta_risc == 'h' %} selected {% endif %}>High</option>
+        </select>
+        
+        <button type="submit">Salvează Modificările</button>
+        <a href="{{ url_for('clienti') }}">Anulează</a>
+    </form>
+</div>
+{% endblock %}
