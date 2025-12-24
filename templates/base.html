@@ -10,34 +10,34 @@
     <header>
     <h1>
         <a href="{{ url_for('dashboard') }}">
-            💊 Farmacie Manager
+            💊 Farmacie 
         </a>
     </h1>
 
     {% if session.get('logged_in') %}
         <nav>
             <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' }}">
-                📊 Acasă
+                Acasă
             </a>
             
             <a href="{{ url_for('medicamente') }}" class="{{ 'active' if request.endpoint in ['medicamente', 'editeaza_medicament'] }}">
-                💊 Medicamente
+                Medicamente
             </a>
             
             <a href="{{ url_for('clienti') }}" class="{{ 'active' if request.endpoint in ['clienti', 'editeaza_client'] }}">
-                👥 Clienți
+                Clienți
             </a>
             
             <a href="{{ url_for('noua_reteta') }}" class="{{ 'active' if request.endpoint == 'noua_reteta' }}">
-                📝 Emitere Rețetă
+                Emitere Rețetă
             </a>
             
             <a href="{{ url_for('rapoarte') }}" class="{{ 'active' if request.endpoint == 'rapoarte' }}">
-                📈 Rapoarte
+                Rapoarte
             </a>
 
             <a href="{{ url_for('logout') }}" class="logout-btn">
-                🚪 Ieșire
+                Ieșire
             </a>
         </nav>
     {% endif %}
@@ -56,7 +56,7 @@
     </main>
 
     <footer>
-        <p>Proiect Baze de Date - 2025</p>
+        <p>Proiect Baze de Date - 2025 - Stresna George - 332AB</p>
     </footer>
 </body>
 </html>

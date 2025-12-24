@@ -73,7 +73,7 @@
 <div class="dashboard-grid">
     
     <div class="alert-box">
-        <h3 style="color: #dc3545; margin-top: 0;">⚠️ Alerte Stoc Critic (< 50)</h3>
+        <h3 style="color: #dc3545; margin-top: 0;">Alerte Stoc Critic (< 50)</h3>
         
         {% if stoc_critic %}
             <table style="width: 100%; border-collapse: collapse;">
@@ -126,7 +126,7 @@
                     <span>
                         <strong>{{ r.nume }} {{ r.prenume }}</strong>
                         <br>
-                        <small style="color: #777;">Dr. {{ r.medic_prescris }}</small>
+                        <small style="color: #777;">{{ r.medic_prescris }}</small>
                     </span>
                     <span style="color: #555;">{{ r.data_emitere }}</span>
                 </li>
